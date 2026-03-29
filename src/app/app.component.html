@@ -1,0 +1,473 @@
+<!-- Scroll Progress Bar -->
+<div class="scroll-progress" [style.width.%]="scrollProgress"></div>
+
+<!-- Side Navigation -->
+<nav class="side-nav">
+  <div
+    *ngFor="let sec of sections"
+    class="nav-dot"
+    [class.active]="activeSection === sec"
+    (click)="scrollToSection(sec)"
+  >
+    <span class="nav-tooltip">{{ sec }}</span>
+  </div>
+</nav>
+
+<!-- Language Toggle -->
+<div class="language-toggle">
+  <button (click)="toggleLanguage()" class="lang-btn">
+    <i class="fa-solid fa-globe"></i>
+    {{ showArabic ? "FR" : "AR" }}
+  </button>
+</div>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+
+  <!-- Floating Particles -->
+  <div class="particles">
+    <span
+      *ngFor="let p of particles"
+      class="particle"
+      [style.left.%]="p.x"
+      [style.top.%]="p.y"
+      [style.width.px]="p.size"
+      [style.height.px]="p.size"
+      [style.opacity]="p.opacity"
+      [style.animation-delay.s]="p.delay"
+    ></span>
+  </div>
+
+  <div class="hero-content" [class.rtl]="showArabic">
+    <!-- Elegant top ornament -->
+    <div class="hero-ornament">
+      <svg viewBox="0 0 400 40" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M0,20 C50,0 100,40 150,20 S250,0 300,20 S400,0 400,20"
+          stroke="rgba(212,175,55,0.6)"
+          stroke-width="1"
+          fill="none"
+        />
+        <circle cx="200" cy="20" r="4" fill="rgba(212,175,55,0.8)" />
+        <line
+          x1="100"
+          y1="20"
+          x2="170"
+          y2="20"
+          stroke="rgba(212,175,55,0.4)"
+          stroke-width="0.5"
+        />
+        <line
+          x1="230"
+          y1="20"
+          x2="300"
+          y2="20"
+          stroke="rgba(212,175,55,0.4)"
+          stroke-width="0.5"
+        />
+      </svg>
+    </div>
+
+    <div class="invitation-header" *ngIf="showArabic">
+      <p class="bismillah">بسم الله الرحمن الرحيم</p>
+      <div class="gold-divider">
+        <span></span>
+        <svg
+          class="divider-icon"
+          viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M12 2L15 9H21L16 14L18 21L12 17L6 21L8 14L3 9H9Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1"
+          />
+        </svg>
+        <span></span>
+      </div>
+      <p class="subtitle">يسرنا دعوتكم لحضور</p>
+    </div>
+
+    <div class="invitation-header" *ngIf="!showArabic">
+      <p class="subtitle-fr">Nous avons le plaisir de vous inviter</p>
+    </div>
+
+    <div class="couple-block" *ngIf="showArabic">
+      <p class="event-type">عقد قران</p>
+      <p class="couple-subtitle">المهندس و المهندسة</p>
+      <div class="names-container">
+        <h1 class="name groom-name">خليل الصدغياني</h1>
+        <div class="ampersand">
+          <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+            <circle
+              cx="25"
+              cy="25"
+              r="23"
+              fill="none"
+              stroke="rgba(212,175,55,0.5)"
+              stroke-width="1"
+            />
+            <text
+              x="25"
+              y="32"
+              text-anchor="middle"
+              fill="rgba(212,175,55,0.9)"
+              font-family="Playfair Display, serif"
+              font-size="22"
+              font-style="italic"
+            >
+              &amp;
+            </text>
+          </svg>
+        </div>
+        <h1 class="name bride-name">رنيم بومسور</h1>
+      </div>
+    </div>
+
+    <div class="couple-block" *ngIf="!showArabic">
+      <p class="event-type">Mariage</p>
+      <p class="couple-subtitle">L'Ing&#233;nieur &amp; L'Ing&#233;nieure</p>
+      <div class="names-container">
+        <h1 class="name groom-name">Khalil Sedghiani</h1>
+        <div class="ampersand">
+          <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+            <circle
+              cx="25"
+              cy="25"
+              r="23"
+              fill="none"
+              stroke="rgba(212,175,55,0.5)"
+              stroke-width="1"
+            />
+            <text
+              x="25"
+              y="32"
+              text-anchor="middle"
+              fill="rgba(212,175,55,0.9)"
+              font-family="Playfair Display, serif"
+              font-size="22"
+              font-style="italic"
+            >
+              &amp;
+            </text>
+          </svg>
+        </div>
+        <h1 class="name bride-name">Ranim Boumessour</h1>
+      </div>
+    </div>
+
+    <!-- Event Info Pills -->
+    <div class="info-pills" *ngIf="showArabic">
+      <div class="pill">
+        <i class="fa-regular fa-calendar-days"></i><span>28 جوان 2026</span>
+      </div>
+      <div class="pill">
+        <i class="fa-regular fa-clock"></i><span>10 صباحا</span>
+      </div>
+      <div class="pill">
+        <i class="fa-solid fa-location-dot"></i
+        ><span>جامع الشيخ - حومة السوق - جربة</span>
+      </div>
+    </div>
+
+    <div class="info-pills" *ngIf="!showArabic">
+      <div class="pill">
+        <i class="fa-regular fa-calendar-days"></i><span>28 Juin 2026</span>
+      </div>
+      <div class="pill">
+        <i class="fa-regular fa-clock"></i><span>10h00</span>
+      </div>
+      <div class="pill">
+        <i class="fa-solid fa-location-dot"></i
+        ><span>Mosqu&#233;e Chikh - Houmet Souk - Djerba</span>
+      </div>
+    </div>
+
+    <!-- Hero bottom ornament -->
+    <div class="hero-ornament bottom">
+      <svg viewBox="0 0 400 40" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M0,20 C50,40 100,0 150,20 S250,40 300,20 S400,40 400,20"
+          stroke="rgba(212,175,55,0.6)"
+          stroke-width="1"
+          fill="none"
+        />
+      </svg>
+    </div>
+
+    <button class="discover-btn" (click)="scrollToSection('countdown')">
+      <span *ngIf="showArabic">اكتشف المزيد</span>
+      <span *ngIf="!showArabic">D&#233;couvrir</span>
+      <i class="fa-solid fa-angles-down"></i>
+    </button>
+  </div>
+</section>
+
+<!-- Countdown Section -->
+<section class="countdown-section" id="countdown">
+  <div class="container reveal">
+    <div class="section-header">
+      <div class="section-ornament">
+        <span></span><i class="fa-regular fa-clock"></i><span></span>
+      </div>
+      <h2 class="section-title" *ngIf="showArabic">العد التنازلي</h2>
+      <h2 class="section-title" *ngIf="!showArabic">Compte &#224; Rebours</h2>
+    </div>
+
+    <div class="countdown-grid">
+      <div class="countdown-card">
+        <div class="card-glow"></div>
+        <div class="card-inner">
+          <span class="count-value">{{
+            countdown.days < 10 ? "0" + countdown.days : countdown.days
+          }}</span>
+          <span class="count-label" *ngIf="showArabic">يوم</span>
+          <span class="count-label" *ngIf="!showArabic">Jours</span>
+        </div>
+      </div>
+      <div class="countdown-card">
+        <div class="card-glow"></div>
+        <div class="card-inner">
+          <span class="count-value">{{
+            countdown.hours < 10 ? "0" + countdown.hours : countdown.hours
+          }}</span>
+          <span class="count-label" *ngIf="showArabic">ساعة</span>
+          <span class="count-label" *ngIf="!showArabic">Heures</span>
+        </div>
+      </div>
+      <div class="countdown-card">
+        <div class="card-glow"></div>
+        <div class="card-inner">
+          <span class="count-value">{{
+            countdown.minutes < 10 ? "0" + countdown.minutes : countdown.minutes
+          }}</span>
+          <span class="count-label" *ngIf="showArabic">دقيقة</span>
+          <span class="count-label" *ngIf="!showArabic">Minutes</span>
+        </div>
+      </div>
+      <div class="countdown-card">
+        <div class="card-glow"></div>
+        <div class="card-inner">
+          <span class="count-value">{{
+            countdown.seconds < 10 ? "0" + countdown.seconds : countdown.seconds
+          }}</span>
+          <span class="count-label" *ngIf="showArabic">ثانية</span>
+          <span class="count-label" *ngIf="!showArabic">Secondes</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery Section -->
+<section class="gallery-section" id="gallery">
+  <div class="container reveal">
+    <div class="section-header">
+      <div class="section-ornament">
+        <span></span><i class="fa-regular fa-image"></i><span></span>
+      </div>
+      <h2 class="section-title" *ngIf="showArabic">لحظاتنا الجميلة</h2>
+      <h2 class="section-title" *ngIf="!showArabic">
+        Nos Moments Pr&#233;cieux
+      </h2>
+    </div>
+
+    <!-- Featured -->
+    <div class="gallery-featured">
+      <div class="featured-card" (click)="openLightbox(0)">
+        <img
+          [src]="galleryImages[0].src"
+          [alt]="galleryImages[0].alt"
+          loading="lazy"
+        />
+        <div class="featured-glass">
+          <span *ngIf="showArabic">الخطبة</span>
+          <span *ngIf="!showArabic">Les Fian&#231;ailles</span>
+        </div>
+      </div>
+      <div class="featured-card" (click)="openLightbox(1)">
+        <img
+          [src]="galleryImages[1].src"
+          [alt]="galleryImages[1].alt"
+          loading="lazy"
+        />
+        <div class="featured-glass">
+          <span *ngIf="showArabic">خواتمنا</span>
+          <span *ngIf="!showArabic">Nos Alliances</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Masonry Grid -->
+    <div class="masonry-grid">
+      <div
+        class="masonry-item"
+        *ngFor="let img of displayedImages; let i = index"
+        [class.hidden]="img.featured"
+        (click)="openLightbox(i)"
+      >
+        <img [src]="img.src" [alt]="img.alt" loading="lazy" />
+        <div class="masonry-overlay">
+          <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="gallery-toggle">
+      <button class="glass-btn" (click)="toggleGallery()">
+        <span *ngIf="!showAllPhotos && showArabic"
+          >عرض الكل ({{ galleryImages.length }})</span
+        >
+        <span *ngIf="!showAllPhotos && !showArabic"
+          >Voir tout ({{ galleryImages.length }})</span
+        >
+        <span *ngIf="showAllPhotos && showArabic">عرض أقل</span>
+        <span *ngIf="showAllPhotos && !showArabic">Voir moins</span>
+        <i class="fa-solid fa-chevron-down" [class.rotated]="showAllPhotos"></i>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" *ngIf="lightboxImage" (click)="closeLightbox()">
+  <button class="lb-close" (click)="closeLightbox()">
+    <i class="fa-solid fa-xmark"></i>
+  </button>
+  <button class="lb-nav lb-prev" (click)="prevImage($event)">
+    <i class="fa-solid fa-chevron-left"></i>
+  </button>
+  <div class="lb-content" (click)="$event.stopPropagation()">
+    <img [src]="lightboxImage" alt="Photo" class="lb-img" />
+  </div>
+  <button class="lb-nav lb-next" (click)="nextImage($event)">
+    <i class="fa-solid fa-chevron-right"></i>
+  </button>
+  <div class="lb-counter">
+    {{ lightboxIndex + 1 }} / {{ galleryImages.length }}
+  </div>
+</div>
+
+<!-- Video Section -->
+<section class="video-section" id="video">
+  <div class="container reveal">
+    <div class="section-header">
+      <div class="section-ornament">
+        <span></span><i class="fa-solid fa-clapperboard"></i><span></span>
+      </div>
+      <h2 class="section-title" *ngIf="showArabic">رحلة حبنا</h2>
+      <h2 class="section-title" *ngIf="!showArabic">Notre Histoire</h2>
+    </div>
+
+    <div class="video-wrapper">
+      <video
+        controls
+        playsinline
+        poster="assets/img/5otba.jpeg"
+        preload="metadata"
+      >
+        <source src="assets/img/video.mp4" type="video/mp4" />
+      </video>
+    </div>
+  </div>
+</section>
+
+<!-- RSVP Section -->
+<section class="rsvp-section" id="rsvp">
+  <div class="container reveal">
+    <div class="rsvp-card">
+      <div class="rsvp-glow"></div>
+      <div class="rsvp-inner">
+        <div class="section-ornament light">
+          <span></span><i class="fa-solid fa-envelope-open-text"></i
+          ><span></span>
+        </div>
+        <h2 class="rsvp-title" *ngIf="showArabic">نتشرف بحضوركم</h2>
+        <h2 class="rsvp-title" *ngIf="!showArabic">
+          Confirmez Votre Pr&#233;sence
+        </h2>
+
+        <div class="rsvp-divider">
+          <span></span>
+          <svg viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M15 3L27 15L15 27L3 15Z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1"
+            />
+          </svg>
+          <span></span>
+        </div>
+
+        <p class="rsvp-text" *ngIf="showArabic">
+          سيكون حضوركم شرفا لنا في هذا اليوم المميز
+        </p>
+        <p class="rsvp-text" *ngIf="!showArabic">
+          Votre pr&#233;sence sera notre plus beau cadeau
+        </p>
+
+        <p class="rsvp-signature" *ngIf="showArabic">خليل و رنيم</p>
+        <p class="rsvp-signature" *ngIf="!showArabic">Khalil &amp; Ranim</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="footer-content">
+    <div class="footer-monogram-wrap">
+      <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+        <circle
+          cx="40"
+          cy="40"
+          r="38"
+          fill="none"
+          stroke="rgba(212,175,55,0.4)"
+          stroke-width="0.5"
+        />
+        <circle
+          cx="40"
+          cy="40"
+          r="30"
+          fill="none"
+          stroke="rgba(212,175,55,0.2)"
+          stroke-width="0.5"
+        />
+        <text
+          x="40"
+          y="46"
+          text-anchor="middle"
+          fill="rgba(212,175,55,0.8)"
+          font-family="Playfair Display, serif"
+          font-size="20"
+          font-weight="700"
+          letter-spacing="3"
+        >
+          K &amp; R
+        </text>
+      </svg>
+    </div>
+    <div *ngIf="showArabic">
+      <p class="footer-date">28</p>
+      جوان 2026
+    </div>
+    <p class="footer-date" *ngIf="!showArabic">28 Juin 2026</p>
+    <div>
+      <p class="footer-text" *ngIf="showArabic">
+        شكرا لكونكم جزءا من فرحتنا و لحظاتنا الجميلة
+      </p>
+      <p class="footer-text" *ngIf="!showArabic">
+        Merci d'&#234;tre une partie de notre joie et de nos beaux moments
+      </p>
+    </div>
+
+    <div class="footer-line"></div>
+  </div>
+</footer>
+
+<router-outlet />

@@ -1,0 +1,1218 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Amiri:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap");
+
+/* ═══════════════════════════════════════════════════
+   VARIABLES & GLOBAL
+   ═══════════════════════════════════════════════════ */
+:host {
+  --gold: #d4af37;
+  --gold-light: #f0d78c;
+  --gold-dark: #b8962e;
+  --navy: #0a0e1a;
+  --navy-light: #141b2d;
+  --navy-mid: #1a2340;
+  --cream: #f8f4ef;
+  --text-light: rgba(255, 255, 255, 0.9);
+  --text-muted: rgba(255, 255, 255, 0.5);
+  --glass: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(212, 175, 55, 0.15);
+
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+  background: var(--navy);
+  color: var(--text-light);
+}
+
+/* ═══════════════════════════════════════════════════
+   SCROLL PROGRESS BAR
+   ═══════════════════════════════════════════════════ */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--gold-dark),
+    var(--gold),
+    var(--gold-light)
+  );
+  z-index: 10000;
+  transition: width 0.1s linear;
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+}
+
+/* ═══════════════════════════════════════════════════
+   SIDE NAVIGATION
+   ═══════════════════════════════════════════════════ */
+.side-nav {
+  position: fixed;
+  right: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.nav-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.nav-dot.active {
+  background: var(--gold);
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
+  transform: scale(1.3);
+}
+
+.nav-dot:hover {
+  background: rgba(212, 175, 55, 0.5);
+}
+
+.nav-tooltip {
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(10, 14, 26, 0.9);
+  color: var(--gold);
+  border: 1px solid var(--glass-border);
+  padding: 5px 14px;
+  border-radius: 6px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  text-transform: capitalize;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease, right 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.nav-dot:hover .nav-tooltip {
+  opacity: 1;
+  right: 28px;
+}
+
+/* ═══════════════════════════════════════════════════
+   LANGUAGE TOGGLE
+   ═══════════════════════════════════════════════════ */
+.language-toggle {
+  position: fixed;
+  top: 25px;
+  right: 25px;
+  z-index: 1000;
+}
+
+.lang-btn {
+  background: rgba(10, 14, 26, 0.6);
+  color: var(--gold);
+  border: 1px solid var(--glass-border);
+  padding: 10px 22px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(20px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: 1px;
+}
+
+.lang-btn:hover {
+  background: var(--gold);
+  color: var(--navy);
+  border-color: var(--gold);
+}
+
+/* ═══════════════════════════════════════════════════
+   HERO SECTION
+   ═══════════════════════════════════════════════════ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--navy);
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+      ellipse at 20% 50%,
+      rgba(212, 175, 55, 0.08) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse at 80% 20%,
+      rgba(212, 175, 55, 0.05) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 50% 80%,
+      rgba(118, 75, 162, 0.06) 0%,
+      transparent 50%
+    );
+  animation: heroGlow 8s ease-in-out infinite alternate;
+}
+
+@keyframes heroGlow {
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 14, 26, 0.4) 0%,
+    transparent 30%,
+    transparent 70%,
+    rgba(10, 14, 26, 0.6) 100%
+  );
+}
+
+/* Particles */
+.particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  background: var(--gold);
+  border-radius: 50%;
+  animation: floatParticle 12s ease-in-out infinite;
+}
+
+@keyframes floatParticle {
+  0%,
+  100% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-150px) translateX(30px) scale(0.5);
+    opacity: 0.6;
+  }
+  90% {
+    opacity: 0;
+  }
+}
+
+/* Hero Content */
+.hero-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 40px;
+  max-width: 850px;
+  animation: heroReveal 1.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.hero-content.rtl {
+  direction: rtl;
+}
+
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hero Ornament */
+.hero-ornament {
+  width: 300px;
+  margin: 0 auto 25px;
+  opacity: 0;
+  animation: fadeIn 1.5s ease 0.5s forwards;
+}
+
+.hero-ornament.bottom {
+  margin: 25px auto 0;
+  animation-delay: 1.2s;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Bismillah */
+.bismillah {
+  font-family: "Amiri", serif;
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--text-light);
+  text-shadow: 0 2px 20px rgba(212, 175, 55, 0.3);
+  margin-bottom: 20px;
+  animation: textReveal 1s ease 0.3s both;
+}
+
+@keyframes textReveal {
+  from {
+    opacity: 0;
+    letter-spacing: 8px;
+  }
+  to {
+    opacity: 1;
+    letter-spacing: 0;
+  }
+}
+
+/* Gold Divider */
+.gold-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin: 15px 0;
+}
+
+.gold-divider span {
+  display: block;
+  width: 80px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.divider-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--gold);
+  opacity: 0.7;
+}
+
+.subtitle,
+.subtitle-fr {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: var(--text-muted);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+/* Couple Block */
+.couple-block {
+  margin: 40px 0;
+}
+
+.event-type {
+  font-family: "Playfair Display", "Amiri", serif;
+  font-size: 1.6rem;
+  font-weight: 400;
+  letter-spacing: 8px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.couple-subtitle {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.3rem;
+  color: var(--text-muted);
+  letter-spacing: 3px;
+  margin-bottom: 30px;
+}
+
+.names-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.name {
+  font-family: "Playfair Display", "Amiri", serif;
+  font-weight: 700;
+  line-height: 1.4;
+  padding-bottom: 8px;
+  background: linear-gradient(
+    135deg,
+    #fff 0%,
+    var(--gold-light) 50%,
+    #fff 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: goldShine 4s ease-in-out infinite;
+}
+
+.groom-name {
+  font-size: 3.2rem;
+}
+
+.bride-name {
+  font-size: 3.2rem;
+}
+
+@keyframes goldShine {
+  0% {
+    background-position: 0% center;
+  }
+  50% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: 0% center;
+  }
+}
+
+.ampersand {
+  width: 50px;
+  height: 50px;
+  margin: 5px 0;
+}
+
+/* Info Pills */
+.info-pills {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 40px auto 0;
+  max-width: 500px;
+  animation: fadeIn 1.8s ease 1s both;
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 28px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 50px;
+  backdrop-filter: blur(20px);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.2rem;
+  color: var(--text-light);
+  transition: all 0.4s ease;
+}
+
+.pill:hover {
+  border-color: var(--gold);
+  background: rgba(212, 175, 55, 0.08);
+  transform: translateY(-2px);
+}
+
+.pill i {
+  color: var(--gold);
+  font-size: 1rem;
+}
+
+/* Discover Button */
+.discover-btn {
+  margin-top: 45px;
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  padding: 14px 40px;
+  border-radius: 50px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.discover-btn:hover {
+  background: var(--gold);
+  color: var(--navy);
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+}
+
+.discover-btn i {
+  font-size: 0.8rem;
+  animation: floatDown 2s ease-in-out infinite;
+}
+
+@keyframes floatDown {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+/* ═══════════════════════════════════════════════════
+   SECTION SHARED STYLES
+   ═══════════════════════════════════════════════════ */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 100px 24px;
+}
+
+/* Reveal Animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.section-ornament span {
+  display: block;
+  width: 50px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.section-ornament i {
+  color: var(--gold);
+  font-size: 1rem;
+  opacity: 0.7;
+}
+
+.section-ornament.light span {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--gold-light),
+    transparent
+  );
+}
+
+.section-ornament.light i {
+  color: var(--gold-light);
+}
+
+.section-title {
+  font-family: "Playfair Display", "Amiri", serif;
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--cream);
+  letter-spacing: 2px;
+}
+
+/* ═══════════════════════════════════════════════════
+   COUNTDOWN SECTION
+   ═══════════════════════════════════════════════════ */
+.countdown-section {
+  background: var(--navy-light);
+  position: relative;
+  overflow: hidden;
+}
+
+.countdown-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+      ellipse at 30% 50%,
+      rgba(212, 175, 55, 0.04) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse at 70% 50%,
+      rgba(212, 175, 55, 0.03) 0%,
+      transparent 50%
+    );
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.countdown-card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.countdown-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(212, 175, 55, 0.1);
+}
+
+.card-glow {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    from 0deg,
+    transparent,
+    rgba(212, 175, 55, 0.1),
+    transparent,
+    rgba(212, 175, 55, 0.05),
+    transparent
+  );
+  animation: rotateGlow 6s linear infinite;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.countdown-card:hover .card-glow {
+  opacity: 1;
+}
+
+@keyframes rotateGlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.card-inner {
+  position: relative;
+  z-index: 1;
+  padding: 35px 20px;
+  text-align: center;
+  background: var(--navy-light);
+  margin: 1px;
+  border-radius: 19px;
+}
+
+.count-value {
+  display: block;
+  font-family: "Playfair Display", serif;
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 8px;
+  text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+}
+
+.count-label {
+  font-family: "Cormorant Garamond", "Amiri", serif;
+  font-size: 1rem;
+  color: var(--text-muted);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* ═══════════════════════════════════════════════════
+   GALLERY SECTION
+   ═══════════════════════════════════════════════════ */
+.gallery-section {
+  background: var(--navy);
+  position: relative;
+}
+
+/* Featured */
+.gallery-featured {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.featured-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  aspect-ratio: 3/2;
+  cursor: pointer;
+  border: 1px solid var(--glass-border);
+  transition: all 0.5s ease;
+}
+
+.featured-card:hover {
+  border-color: var(--gold);
+  box-shadow: 0 15px 40px rgba(212, 175, 55, 0.15);
+}
+
+.featured-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.featured-card:hover img {
+  transform: scale(1.1);
+}
+
+.featured-glass {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24px;
+  background: linear-gradient(transparent, rgba(10, 14, 26, 0.9));
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.featured-glass span {
+  font-family: "Playfair Display", "Amiri", serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Masonry Grid */
+.masonry-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.masonry-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  aspect-ratio: 1;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.4s ease;
+}
+
+.masonry-item.hidden {
+  display: none;
+}
+
+.masonry-item:hover {
+  border-color: var(--gold);
+  box-shadow: 0 10px 30px rgba(212, 175, 55, 0.1);
+  z-index: 2;
+}
+
+.masonry-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), filter 0.4s ease;
+  filter: brightness(0.85);
+}
+
+.masonry-item:hover img {
+  transform: scale(1.12);
+  filter: brightness(1);
+}
+
+.masonry-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 14, 26, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.masonry-item:hover .masonry-overlay {
+  opacity: 1;
+}
+
+.masonry-overlay i {
+  color: var(--gold);
+  font-size: 1.3rem;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+  background: rgba(10, 14, 26, 0.4);
+  transform: scale(0.7);
+  transition: transform 0.3s ease;
+}
+
+.masonry-item:hover .masonry-overlay i {
+  transform: scale(1);
+}
+
+/* Gallery Toggle */
+.gallery-toggle {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.glass-btn {
+  background: var(--glass);
+  color: var(--gold);
+  border: 1px solid var(--glass-border);
+  padding: 14px 36px;
+  border-radius: 50px;
+  font-family: "Cormorant Garamond", "Amiri", serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  backdrop-filter: blur(20px);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.glass-btn:hover {
+  background: var(--gold);
+  color: var(--navy);
+  border-color: var(--gold);
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.25);
+}
+
+.glass-btn .rotated {
+  transform: rotate(180deg);
+}
+
+.glass-btn i {
+  font-size: 0.8rem;
+  transition: transform 0.3s ease;
+}
+
+/* ═══════════════════════════════════════════════════
+   LIGHTBOX
+   ═══════════════════════════════════════════════════ */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 7, 12, 0.97);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  animation: fadeInFast 0.25s ease;
+  backdrop-filter: blur(30px);
+}
+
+@keyframes fadeInFast {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.lb-content {
+  max-width: 90vw;
+  max-height: 88vh;
+  cursor: default;
+}
+
+.lb-img {
+  max-width: 90vw;
+  max-height: 88vh;
+  object-fit: contain;
+  border-radius: 6px;
+  animation: lbZoom 0.3s ease;
+}
+
+@keyframes lbZoom {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.lb-close {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 2rem;
+  cursor: pointer;
+  transition: color 0.3s, transform 0.3s;
+  z-index: 10;
+}
+
+.lb-close:hover {
+  color: var(--gold);
+  transform: rotate(90deg);
+}
+
+.lb-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-light);
+  font-size: 1.5rem;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.lb-nav:hover {
+  background: rgba(212, 175, 55, 0.15);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.lb-prev {
+  left: 20px;
+}
+.lb-next {
+  right: 20px;
+}
+
+.lb-counter {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--text-muted);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1rem;
+  letter-spacing: 4px;
+}
+
+/* ═══════════════════════════════════════════════════
+   VIDEO SECTION
+   ═══════════════════════════════════════════════════ */
+.video-section {
+  background: var(--navy-light);
+}
+
+.video-wrapper {
+  max-width: 850px;
+  margin: 0 auto;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.video-wrapper video {
+  width: 100%;
+  display: block;
+  background: #000;
+}
+
+/* ═══════════════════════════════════════════════════
+   RSVP SECTION
+   ═══════════════════════════════════════════════════ */
+.rsvp-section {
+  background: var(--navy);
+  position: relative;
+}
+
+.rsvp-card {
+  position: relative;
+  max-width: 650px;
+  margin: 0 auto;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.rsvp-glow {
+  position: absolute;
+  inset: -1px;
+  background: conic-gradient(
+    from 0deg,
+    var(--gold),
+    transparent 40%,
+    var(--gold-dark),
+    transparent 80%,
+    var(--gold)
+  );
+  animation: rotateGlow 4s linear infinite;
+  border-radius: 24px;
+}
+
+.rsvp-inner {
+  position: relative;
+  background: var(--navy-mid);
+  border-radius: 23px;
+  padding: 70px 50px;
+  text-align: center;
+  margin: 2px;
+}
+
+.rsvp-title {
+  font-family: "Playfair Display", "Amiri", serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--cream);
+  margin: 20px 0 0;
+}
+
+.rsvp-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin: 30px 0;
+  color: var(--gold);
+}
+
+.rsvp-divider span {
+  display: block;
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.rsvp-divider svg {
+  width: 20px;
+  height: 20px;
+  animation: diamondSpin 8s ease-in-out infinite;
+}
+
+@keyframes diamondSpin {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(180deg);
+  }
+}
+
+.rsvp-text {
+  font-family: "Cormorant Garamond", "Amiri", serif;
+  font-size: 1.6rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.rsvp-signature {
+  font-family: "Playfair Display", "Amiri", serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  font-style: italic;
+  background: linear-gradient(
+    135deg,
+    var(--gold-light),
+    var(--gold),
+    var(--gold-light)
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: goldShine 4s ease-in-out infinite;
+}
+
+/* ═══════════════════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════════════════ */
+.site-footer {
+  background: var(--navy);
+  padding: 50px 20px 40px;
+  text-align: center;
+  border-top: 1px solid rgba(212, 175, 55, 0.08);
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.footer-monogram-wrap {
+  width: 70px;
+  height: 70px;
+}
+
+.footer-date {
+  font-family: "Cormorant Garamond", "Amiri", serif;
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  letter-spacing: 4px;
+}
+
+.footer-line {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(212, 175, 55, 0.3),
+    transparent
+  );
+  margin-top: 5px;
+}
+
+/* ═══════════════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .side-nav {
+    display: none;
+  }
+
+  .bismillah {
+    font-size: 2rem;
+  }
+
+  .groom-name,
+  .bride-name {
+    font-size: 2.4rem;
+  }
+
+  .event-type {
+    font-size: 1.3rem;
+    letter-spacing: 5px;
+  }
+
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .countdown-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .count-value {
+    font-size: 2.8rem;
+  }
+
+  .gallery-featured {
+    grid-template-columns: 1fr;
+  }
+
+  .masonry-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .rsvp-inner {
+    padding: 50px 30px;
+  }
+
+  .rsvp-title {
+    font-size: 2rem;
+  }
+
+  .hero-content {
+    padding: 20px;
+  }
+
+  .info-pills {
+    max-width: 100%;
+  }
+
+  .language-toggle {
+    top: 15px;
+    right: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .groom-name,
+  .bride-name {
+    font-size: 1.9rem;
+  }
+
+  .pill {
+    font-size: 1rem;
+    padding: 10px 20px;
+  }
+
+  .count-value {
+    font-size: 2.3rem;
+  }
+
+  .countdown-card .card-inner {
+    padding: 25px 15px;
+  }
+
+  .masonry-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .masonry-item {
+    border-radius: 10px;
+  }
+
+  .lang-btn {
+    padding: 8px 16px;
+    font-size: 12px;
+  }
+
+  .featured-glass span {
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+  }
+}
