@@ -3,6 +3,7 @@ import { RouterOutlet } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { trigger, state, style, transition, animate } from '@angular/animations';
+import { GuestService, Guest } from './services/guest.service';
 
 interface Particle {
   x: number;
@@ -35,6 +36,8 @@ interface Particle {
 export class AppComponent implements OnInit, OnDestroy, AfterViewInit {
   title = 'mlek_ingenieur';
   showArabic = true;
+
+  constructor(private guestService: GuestService) {}
 
   // Scroll
   scrollProgress = 0;
@@ -102,7 +105,7 @@ export class AppComponent implements OnInit, OnDestroy, AfterViewInit {
   
   // Admin
   showAdminPanel = false;
-  guestsList: Array<{name: string, date: string, time: string}> = [];
+  guestsList: Guest[] = [];
 
   ngOnInit() {
     this.updateCountdown();
@@ -218,37 +221,31 @@ export class AppComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   // RSVP Methods
-  submitRSVP() {
+  async submitRSVP() {
     if (this.guestName.trim()) {
-      // Sauvegarder l'invité dans LocalStorage
-      this.saveGuest(this.guestName.trim());
-      this.showSuccessModal = true;
-      document.body.style.overflow = 'hidden';
+      try {
+        // Sauvegarder l'invité dans Firebase
+        await this.guestService.addGuest(this.guestName.trim());
+        this.showSuccessModal = true;
+        document.body.style.overflow = 'hidden';
+      } catch (error) {
+        console.error('Erreur lors de l\'ajout de l\'invité:', error);
+        alert('Erreur lors de la confirmation. Veuillez réessayer.');
+      }
     }
   }
 
-  saveGuest(name: string) {
-    const now = new Date();
-    const guest = {
-      name: name,
-      date: now.toLocaleDateString('fr-FR'),
-      time: now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
-    };
-    
-    // Récupérer la liste existante
-    const existingGuests = localStorage.getItem('weddingGuests');
-    let guestsList = existingGuests ? JSON.parse(existingGuests) : [];
-    
-    // Ajouter le nouvel invité
-    guestsList.push(guest);
-    
-    // Sauvegarder dans LocalStorage
-    localStorage.setItem('weddingGuests', JSON.stringify(guestsList));
-  }
-
   loadGuests() {
-    const existingGuests = localStorage.getItem('weddingGuests');
-    this.guestsList = existingGuests ? JSON.parse(existingGuests) : [];
+    // S'abonner aux données Firebase en temps réel
+    this.guestService.getGuests().subscribe(guests => {
+      // Trier par date/heure décroissante (plus récents en premier)
+      this.guestsList = guests.sort((a, b) => {
+        if (b.timestamp && a.timestamp) {
+          return b.timestamp - a.timestamp;
+        }
+        return 0;
+      });
+    });
   }
 
   toggleAdminPanel() {
@@ -285,10 +282,10 @@ export class AppComponent implements OnInit, OnDestroy, AfterViewInit {
     document.body.removeChild(link);
   }
 
-  clearAllGuests() {
+  async clearAllGuests() {
     if (confirm('Êtes-vous sûr de vouloir supprimer tous les invités ?')) {
-      localStorage.removeItem('weddingGuests');
-      this.guestsList = [];
+      alert('Pour supprimer les invités, utilisez la console Firebase : https://console.firebase.google.com');
+      // Ou implémenter une fonction de suppression batch dans le service
     }
   }
 
