@@ -1,6 +1,8 @@
 import { Component, OnInit, OnDestroy, HostListener, AfterViewInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { trigger, state, style, transition, animate } from '@angular/animations';
 
 interface Particle {
   x: number;
@@ -15,9 +17,20 @@ interface Particle {
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, CommonModule],
+  imports: [RouterOutlet, CommonModule, FormsModule],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  styleUrl: './app.component.css',
+  animations: [
+    trigger('modalAnimation', [
+      transition(':enter', [
+        style({ opacity: 0, transform: 'scale(0.8)' }),
+        animate('400ms cubic-bezier(0.4, 0, 0.2, 1)', style({ opacity: 1, transform: 'scale(1)' }))
+      ]),
+      transition(':leave', [
+        animate('300ms cubic-bezier(0.4, 0, 0.2, 1)', style({ opacity: 0, transform: 'scale(0.9)' }))
+      ])
+    ])
+  ]
 })
 export class AppComponent implements OnInit, OnDestroy, AfterViewInit {
   title = 'mlek_ingenieur';
@@ -26,7 +39,7 @@ export class AppComponent implements OnInit, OnDestroy, AfterViewInit {
   // Scroll
   scrollProgress = 0;
   activeSection = 'home';
-  sections = ['home', 'countdown', 'gallery', 'video', 'rsvp'];
+  sections = ['home', 'countdown', 'rsvp'];
 
   // Particles
   particles: Particle[] = [];
@@ -82,6 +95,14 @@ export class AppComponent implements OnInit, OnDestroy, AfterViewInit {
   weddingDate = new Date('2026-06-28T10:00:00');
   countdown = { days: 0, hours: 0, minutes: 0, seconds: 0 };
   private countdownInterval: any;
+
+  // RSVP Form
+  guestName = '';
+  showSuccessModal = false;
+  
+  // Admin
+  showAdminPanel = false;
+  guestsList: Array<{name: string, date: string, time: string}> = [];
 
   ngOnInit() {
     this.updateCountdown();
@@ -194,6 +215,90 @@ export class AppComponent implements OnInit, OnDestroy, AfterViewInit {
     event.stopPropagation();
     this.lightboxIndex = (this.lightboxIndex + 1) % this.galleryImages.length;
     this.lightboxImage = this.galleryImages[this.lightboxIndex].src;
+  }
+
+  // RSVP Methods
+  submitRSVP() {
+    if (this.guestName.trim()) {
+      // Sauvegarder l'invité dans LocalStorage
+      this.saveGuest(this.guestName.trim());
+      this.showSuccessModal = true;
+      document.body.style.overflow = 'hidden';
+    }
+  }
+
+  saveGuest(name: string) {
+    const now = new Date();
+    const guest = {
+      name: name,
+      date: now.toLocaleDateString('fr-FR'),
+      time: now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
+    };
+    
+    // Récupérer la liste existante
+    const existingGuests = localStorage.getItem('weddingGuests');
+    let guestsList = existingGuests ? JSON.parse(existingGuests) : [];
+    
+    // Ajouter le nouvel invité
+    guestsList.push(guest);
+    
+    // Sauvegarder dans LocalStorage
+    localStorage.setItem('weddingGuests', JSON.stringify(guestsList));
+  }
+
+  loadGuests() {
+    const existingGuests = localStorage.getItem('weddingGuests');
+    this.guestsList = existingGuests ? JSON.parse(existingGuests) : [];
+  }
+
+  toggleAdminPanel() {
+    this.showAdminPanel = !this.showAdminPanel;
+    if (this.showAdminPanel) {
+      this.loadGuests();
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+  }
+
+  exportToCSV() {
+    if (this.guestsList.length === 0) {
+      alert('Aucun invité à exporter');
+      return;
+    }
+
+    // Créer le contenu CSV
+    let csvContent = 'Nom Complet,Date de confirmation,Heure\n';
+    this.guestsList.forEach(guest => {
+      csvContent += `"${guest.name}","${guest.date}","${guest.time}"\n`;
+    });
+
+    // Créer un blob et télécharger
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    const url = URL.createObjectURL(blob);
+    link.setAttribute('href', url);
+    link.setAttribute('download', `invites_mariage_${new Date().toISOString().split('T')[0]}.csv`);
+    link.style.visibility = 'hidden';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+
+  clearAllGuests() {
+    if (confirm('Êtes-vous sûr de vouloir supprimer tous les invités ?')) {
+      localStorage.removeItem('weddingGuests');
+      this.guestsList = [];
+    }
+  }
+
+  closeSuccessModal() {
+    this.showSuccessModal = false;
+    document.body.style.overflow = '';
+    // Reset form after closing
+    setTimeout(() => {
+      this.guestName = '';
+    }, 300);
   }
 
   @HostListener('document:keydown', ['$event'])

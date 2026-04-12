@@ -2,7 +2,7 @@
 <div class="scroll-progress" [style.width.%]="scrollProgress"></div>
 
 <!-- Side Navigation -->
-<nav class="side-nav">
+<!-- <nav class="side-nav">
   <div
     *ngFor="let sec of sections"
     class="nav-dot"
@@ -11,7 +11,7 @@
   >
     <span class="nav-tooltip">{{ sec }}</span>
   </div>
-</nav>
+</nav> -->
 
 <!-- Language Toggle -->
 <div class="language-toggle">
@@ -20,6 +20,15 @@
     {{ showArabic ? "FR" : "AR" }}
   </button>
 </div>
+
+<!-- Admin Access Button (Hidden) -->
+<button
+  class="admin-access-btn"
+  (click)="toggleAdminPanel()"
+  title="Admin Panel"
+>
+  <i class="fa-solid fa-user-shield"></i>
+</button>
 
 <!-- Hero Section -->
 <section class="hero" id="home">
@@ -263,7 +272,7 @@
 </section>
 
 <!-- Gallery Section -->
-<section class="gallery-section" id="gallery">
+<!-- <section class="gallery-section" id="gallery">
   <div class="container reveal">
     <div class="section-header">
       <div class="section-ornament">
@@ -275,7 +284,6 @@
       </h2>
     </div>
 
-    <!-- Featured -->
     <div class="gallery-featured">
       <div class="featured-card" (click)="openLightbox(0)">
         <img
@@ -301,7 +309,6 @@
       </div>
     </div>
 
-    <!-- Masonry Grid -->
     <div class="masonry-grid">
       <div
         class="masonry-item"
@@ -330,10 +337,10 @@
       </button>
     </div>
   </div>
-</section>
+</section> -->
 
 <!-- Lightbox -->
-<div class="lightbox" *ngIf="lightboxImage" (click)="closeLightbox()">
+<!-- <div class="lightbox" *ngIf="lightboxImage" (click)="closeLightbox()">
   <button class="lb-close" (click)="closeLightbox()">
     <i class="fa-solid fa-xmark"></i>
   </button>
@@ -349,10 +356,10 @@
   <div class="lb-counter">
     {{ lightboxIndex + 1 }} / {{ galleryImages.length }}
   </div>
-</div>
+</div> -->
 
 <!-- Video Section -->
-<section class="video-section" id="video">
+<!-- <section class="video-section" id="video">
   <div class="container reveal">
     <div class="section-header">
       <div class="section-ornament">
@@ -373,7 +380,7 @@
       </video>
     </div>
   </div>
-</section>
+</section> -->
 
 <!-- RSVP Section -->
 <section class="rsvp-section" id="rsvp">
@@ -412,10 +419,207 @@
 
         <p class="rsvp-signature" *ngIf="showArabic">خليل و رنيم</p>
         <p class="rsvp-signature" *ngIf="!showArabic">Khalil &amp; Ranim</p>
+
+        <!-- RSVP Form -->
+        <div class="rsvp-form-wrapper">
+          <div class="form-ornament">
+            <svg viewBox="0 0 200 20" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M0,10 Q25,0 50,10 T100,10 T150,10 T200,10"
+                stroke="rgba(212,175,55,0.4)"
+                stroke-width="0.5"
+                fill="none"
+              />
+            </svg>
+          </div>
+
+          <form class="rsvp-form" (ngSubmit)="submitRSVP()">
+            <div class="form-group">
+              <div class="input-wrapper">
+                <i class="fa-solid fa-user-tie input-icon"></i>
+                <input
+                  type="text"
+                  [(ngModel)]="guestName"
+                  name="guestName"
+                  class="rsvp-input"
+                  [placeholder]="showArabic ? 'الاسم الكامل' : 'Nom complet'"
+                  required
+                  [class.rtl]="showArabic"
+                />
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="rsvp-submit-btn"
+              [disabled]="!guestName.trim()"
+            >
+              <span class="btn-glow"></span>
+              <span class="btn-content">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span *ngIf="showArabic">تأكيد الحضور</span>
+                <span *ngIf="!showArabic">Confirmer ma présence</span>
+              </span>
+            </button>
+          </form>
+        </div>
       </div>
     </div>
   </div>
 </section>
+
+<!-- Success Modal -->
+<div class="success-modal" *ngIf="showSuccessModal" [@modalAnimation]>
+  <div class="modal-overlay" (click)="closeSuccessModal()"></div>
+  <div class="modal-content">
+    <button class="modal-close" (click)="closeSuccessModal()">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <div class="modal-header">
+      <div class="success-icon-wrapper">
+        <div class="success-icon-bg"></div>
+        <i class="fa-solid fa-circle-check success-icon"></i>
+      </div>
+
+      <div class="modal-ornament">
+        <svg viewBox="0 0 300 30" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M0,15 C40,5 80,25 120,15 S200,5 240,15 S300,5 300,15"
+            stroke="rgba(212,175,55,0.5)"
+            stroke-width="1"
+            fill="none"
+          />
+          <circle cx="150" cy="15" r="3" fill="rgba(212,175,55,0.8)" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="modal-body" [class.rtl]="showArabic">
+      <h3 class="modal-title" *ngIf="showArabic">شكرا لك {{ guestName }}</h3>
+      <h3 class="modal-title" *ngIf="!showArabic">Merci {{ guestName }}</h3>
+
+      <div class="modal-divider">
+        <span></span>
+        <i class="fa-solid fa-heart"></i>
+        <span></span>
+      </div>
+
+      <p class="modal-message" *ngIf="showArabic">
+        نحن سعداء جدا بتأكيد حضوركم لمشاركتنا<br />
+        أجمل لحظات حياتنا في عقد قران
+      </p>
+      <p class="modal-message" *ngIf="!showArabic">
+        Nous sommes ravis de confirmer votre présence<br />
+        pour partager les plus beaux moments de notre mariage
+      </p>
+
+      <div class="modal-couple">
+        <span class="couple-name" *ngIf="showArabic">خليل و رنيم</span>
+        <span class="couple-name" *ngIf="!showArabic">Khalil &amp; Ranim</span>
+      </div>
+
+      <div class="modal-details">
+        <div class="detail-item">
+          <i class="fa-regular fa-calendar-check"></i>
+          <span *ngIf="showArabic">28 جوان 2026</span>
+          <span *ngIf="!showArabic">28 Juin 2026</span>
+        </div>
+        <div class="detail-item">
+          <i class="fa-regular fa-clock"></i>
+          <span *ngIf="showArabic">10 صباحا</span>
+          <span *ngIf="!showArabic">10h00</span>
+        </div>
+      </div>
+
+      <div class="modal-footer-ornament">
+        <svg viewBox="0 0 200 20" xmlns="http://www.w3.org/2000/svg">
+          <line
+            x1="20"
+            y1="10"
+            x2="80"
+            y2="10"
+            stroke="rgba(212,175,55,0.3)"
+            stroke-width="0.5"
+          />
+          <circle cx="100" cy="10" r="2" fill="rgba(212,175,55,0.6)" />
+          <line
+            x1="120"
+            y1="10"
+            x2="180"
+            y2="10"
+            stroke="rgba(212,175,55,0.3)"
+            stroke-width="0.5"
+          />
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Admin Panel -->
+<div class="admin-panel" *ngIf="showAdminPanel">
+  <div class="admin-overlay" (click)="toggleAdminPanel()"></div>
+  <div class="admin-content">
+    <div class="admin-header">
+      <div class="admin-title-wrapper">
+        <i class="fa-solid fa-clipboard-list"></i>
+        <h2 class="admin-title">Liste des Invités Confirmés</h2>
+      </div>
+      <button class="admin-close" (click)="toggleAdminPanel()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="admin-stats">
+      <div class="stat-card">
+        <i class="fa-solid fa-users"></i>
+        <div class="stat-info">
+          <span class="stat-value">{{ guestsList.length }}</span>
+          <span class="stat-label">Invités confirmés</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-actions">
+      <button
+        class="action-btn export-btn"
+        (click)="exportToCSV()"
+        *ngIf="guestsList.length > 0"
+      >
+        <i class="fa-solid fa-file-csv"></i>
+        <span>Exporter CSV</span>
+      </button>
+      <button
+        class="action-btn clear-btn"
+        (click)="clearAllGuests()"
+        *ngIf="guestsList.length > 0"
+      >
+        <i class="fa-solid fa-trash-can"></i>
+        <span>Tout supprimer</span>
+      </button>
+    </div>
+
+    <div class="guests-list" *ngIf="guestsList.length > 0">
+      <div class="list-header">
+        <span class="col-name">Nom complet</span>
+        <span class="col-date">Date</span>
+        <span class="col-time">Heure</span>
+      </div>
+      <div class="guest-item" *ngFor="let guest of guestsList; let i = index">
+        <span class="guest-number">{{ i + 1 }}</span>
+        <span class="guest-name">{{ guest.name }}</span>
+        <span class="guest-date">{{ guest.date }}</span>
+        <span class="guest-time">{{ guest.time }}</span>
+      </div>
+    </div>
+
+    <div class="empty-state" *ngIf="guestsList.length === 0">
+      <i class="fa-regular fa-face-frown"></i>
+      <p>Aucun invité n'a confirmé pour le moment</p>
+    </div>
+  </div>
+</div>
 
 <!-- Footer -->
 <footer class="site-footer">
