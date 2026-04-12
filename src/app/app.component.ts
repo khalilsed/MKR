@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { trigger, state, style, transition, animate } from '@angular/animations';
 import { GuestService, Guest } from './services/guest.service';
+import { environment } from '../environments/environment';
 
 interface Particle {
   x: number;
@@ -106,6 +107,17 @@ export class AppComponent implements OnInit, OnDestroy, AfterViewInit {
   // Admin
   showAdminPanel = false;
   guestsList: Guest[] = [];
+  showPinModal = false;
+  pinInput = '';
+
+  // Confirmation Modal
+  showConfirmModal = false;
+  confirmMessage = '';
+  confirmCallback: (() => void) | null = null;
+
+  // Toast Notifications
+  toasts: Array<{id: number, message: string, type: 'success' | 'error' | 'info'}> = [];
+  private toastIdCounter = 0;
 
   ngOnInit() {
     this.updateCountdown();
@@ -224,43 +236,90 @@ export class AppComponent implements OnInit, OnDestroy, AfterViewInit {
   async submitRSVP() {
     if (this.guestName.trim()) {
       try {
+        console.log('💾 Sauvegarde de l\'invité:', this.guestName);
         // Sauvegarder l'invité dans Firebase
         await this.guestService.addGuest(this.guestName.trim());
+        console.log('✅ Invité sauvegardé avec succès !');
         this.showSuccessModal = true;
         document.body.style.overflow = 'hidden';
       } catch (error) {
-        console.error('Erreur lors de l\'ajout de l\'invité:', error);
-        alert('Erreur lors de la confirmation. Veuillez réessayer.');
+        console.error('❌ Erreur lors de l\'ajout de l\'invité:', error);
+        this.showToast(
+          this.showArabic
+            ? 'حدث خطأ أثناء التأكيد. يرجى المحاولة مرة أخرى.'
+            : 'Erreur lors de la confirmation. Veuillez réessayer.',
+          'error'
+        );
       }
     }
   }
 
   loadGuests() {
+    console.log('📋 Chargement des invités...');
     // S'abonner aux données Firebase en temps réel
-    this.guestService.getGuests().subscribe(guests => {
-      // Trier par date/heure décroissante (plus récents en premier)
-      this.guestsList = guests.sort((a, b) => {
-        if (b.timestamp && a.timestamp) {
-          return b.timestamp - a.timestamp;
-        }
-        return 0;
-      });
+    this.guestService.getGuests().subscribe({
+      next: (guests) => {
+        console.log('✅ Invités reçus:', guests);
+        // Trier par date/heure décroissante (plus récents en premier)
+        this.guestsList = guests.sort((a, b) => {
+          if (b.timestamp && a.timestamp) {
+            return b.timestamp - a.timestamp;
+          }
+          return 0;
+        });
+        console.log(`📊 Total: ${this.guestsList.length} invité(s)`);
+      },
+      error: (error) => {
+        console.error('❌ Erreur lors du chargement des invités:', error);
+      }
     });
   }
 
   toggleAdminPanel() {
-    this.showAdminPanel = !this.showAdminPanel;
-    if (this.showAdminPanel) {
+    // Demander le code PIN d'abord
+    this.showPinModal = true;
+    this.pinInput = '';
+    document.body.style.overflow = 'hidden';
+  }
+
+  verifyPinCode() {
+    if (this.pinInput === environment.adminPinCode) {
+      // Code correct - ouvrir le panneau admin
+      this.showPinModal = false;
+      this.showAdminPanel = true;
+      this.pinInput = '';
       this.loadGuests();
-      document.body.style.overflow = 'hidden';
+      this.showToast(
+        this.showArabic ? 'مرحبا بك في لوحة الإدارة' : 'Bienvenue dans le panneau admin',
+        'success'
+      );
     } else {
-      document.body.style.overflow = '';
+      // Code incorrect
+      this.pinInput = '';
+      this.showToast(
+        this.showArabic ? 'رمز PIN غير صحيح' : 'Code PIN incorrect',
+        'error'
+      );
     }
+  }
+
+  closePinModal() {
+    this.showPinModal = false;
+    this.pinInput = '';
+    document.body.style.overflow = '';
+  }
+
+  closeAdminPanel() {
+    this.showAdminPanel = false;
+    document.body.style.overflow = '';
   }
 
   exportToCSV() {
     if (this.guestsList.length === 0) {
-      alert('Aucun invité à exporter');
+      this.showToast(
+        this.showArabic ? 'لا يوجد مدعوون للتصدير' : 'Aucun invité à exporter',
+        'info'
+      );
       return;
     }
 
@@ -280,13 +339,75 @@ export class AppComponent implements OnInit, OnDestroy, AfterViewInit {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+    
+    this.showToast(
+      this.showArabic ? 'تم تصدير القائمة بنجاح!' : 'Liste exportée avec succès !',
+      'success'
+    );
   }
 
   async clearAllGuests() {
-    if (confirm('Êtes-vous sûr de vouloir supprimer tous les invités ?')) {
-      alert('Pour supprimer les invités, utilisez la console Firebase : https://console.firebase.google.com');
-      // Ou implémenter une fonction de suppression batch dans le service
+    this.showConfirmation(
+      this.showArabic 
+        ? 'هل أنت متأكد من حذف جميع المدعوين؟'
+        : 'Êtes-vous sûr de vouloir supprimer tous les invités ?',
+      async () => {
+        try {
+          await this.guestService.clearAllGuests();
+          this.showToast(
+            this.showArabic 
+              ? 'تم حذف جميع المدعوين بنجاح!'
+              : 'Tous les invités ont été supprimés avec succès !',
+            'success'
+          );
+        } catch (error) {
+          console.error('Erreur lors de la suppression:', error);
+          this.showToast(
+            this.showArabic
+              ? 'حدث خطأ أثناء الحذف. يرجى المحاولة مرة أخرى.'
+              : 'Erreur lors de la suppression. Veuillez réessayer.',
+            'error'
+          );
+        }
+      }
+    );
+  }
+
+  // Méthodes pour la modal de confirmation
+  showConfirmation(message: string, callback: () => void) {
+    this.confirmMessage = message;
+    this.confirmCallback = callback;
+    this.showConfirmModal = true;
+    document.body.style.overflow = 'hidden';
+  }
+
+  confirmAction() {
+    if (this.confirmCallback) {
+      this.confirmCallback();
     }
+    this.closeConfirmModal();
+  }
+
+  closeConfirmModal() {
+    this.showConfirmModal = false;
+    this.confirmMessage = '';
+    this.confirmCallback = null;
+    document.body.style.overflow = '';
+  }
+
+  // Méthodes pour les toasts
+  showToast(message: string, type: 'success' | 'error' | 'info' = 'info') {
+    const id = this.toastIdCounter++;
+    this.toasts.push({ id, message, type });
+    
+    // Auto-supprimer après 4 secondes
+    setTimeout(() => {
+      this.removeToast(id);
+    }, 4000);
+  }
+
+  removeToast(id: number) {
+    this.toasts = this.toasts.filter(toast => toast.id !== id);
   }
 
   closeSuccessModal() {

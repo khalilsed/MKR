@@ -559,14 +559,14 @@
 
 <!-- Admin Panel -->
 <div class="admin-panel" *ngIf="showAdminPanel">
-  <div class="admin-overlay" (click)="toggleAdminPanel()"></div>
+  <div class="admin-overlay" (click)="closeAdminPanel()"></div>
   <div class="admin-content">
     <div class="admin-header">
       <div class="admin-title-wrapper">
         <i class="fa-solid fa-clipboard-list"></i>
         <h2 class="admin-title">Liste des Invités Confirmés</h2>
       </div>
-      <button class="admin-close" (click)="toggleAdminPanel()">
+      <button class="admin-close" (click)="closeAdminPanel()">
         <i class="fa-solid fa-xmark"></i>
       </button>
     </div>
@@ -618,6 +618,56 @@
       <i class="fa-regular fa-face-frown"></i>
       <p>Aucun invité n'a confirmé pour le moment</p>
     </div>
+  </div>
+</div>
+
+<!-- PIN Code Modal -->
+<div class="pin-modal" *ngIf="showPinModal" [@modalAnimation]>
+  <div class="modal-overlay" (click)="closePinModal()"></div>
+  <div class="pin-content">
+    <button class="modal-close" (click)="closePinModal()">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <div class="pin-header">
+      <div class="pin-icon-wrapper">
+        <i class="fa-solid fa-lock"></i>
+      </div>
+      <h3 class="pin-title" [class.rtl]="showArabic">
+        <span *ngIf="showArabic">لوحة التحكم</span>
+        <span *ngIf="!showArabic">Panneau Admin</span>
+      </h3>
+      <p class="pin-subtitle" [class.rtl]="showArabic">
+        <span *ngIf="showArabic">أدخل رمز PIN للوصول</span>
+        <span *ngIf="!showArabic">Entrez le code PIN pour accéder</span>
+      </p>
+    </div>
+
+    <form class="pin-form" (ngSubmit)="verifyPinCode()">
+      <input
+        type="password"
+        [(ngModel)]="pinInput"
+        name="pinInput"
+        class="pin-input"
+        placeholder="••••"
+        maxlength="4"
+        pattern="[a-zA-Z0-9]{4}"
+        inputmode="text"
+        autocomplete="off"
+        autofocus
+        required
+      />
+
+      <button
+        type="submit"
+        class="pin-submit"
+        [disabled]="pinInput.length !== 4"
+      >
+        <i class="fa-solid fa-shield-halved"></i>
+        <span *ngIf="showArabic">دخول</span>
+        <span *ngIf="!showArabic">Accéder</span>
+      </button>
+    </form>
   </div>
 </div>
 
@@ -673,5 +723,52 @@
     <div class="footer-line"></div>
   </div>
 </footer>
+
+<!-- Confirmation Modal -->
+<div class="confirm-modal" *ngIf="showConfirmModal" [@modalAnimation]>
+  <div class="modal-overlay" (click)="closeConfirmModal()"></div>
+  <div class="confirm-content">
+    <div class="confirm-icon">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+    </div>
+    <h3 class="confirm-title" [class.rtl]="showArabic">{{ confirmMessage }}</h3>
+    <div class="confirm-actions">
+      <button class="confirm-btn cancel-btn" (click)="closeConfirmModal()">
+        <i class="fa-solid fa-xmark"></i>
+        <span *ngIf="showArabic">إلغاء</span>
+        <span *ngIf="!showArabic">Annuler</span>
+      </button>
+      <button class="confirm-btn delete-btn" (click)="confirmAction()">
+        <i class="fa-solid fa-check"></i>
+        <span *ngIf="showArabic">تأكيد</span>
+        <span *ngIf="!showArabic">Confirmer</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Notifications -->
+<div class="toast-container">
+  <div
+    class="toast"
+    *ngFor="let toast of toasts"
+    [class.toast-success]="toast.type === 'success'"
+    [class.toast-error]="toast.type === 'error'"
+    [class.toast-info]="toast.type === 'info'"
+    [@modalAnimation]
+  >
+    <i
+      class="toast-icon fa-solid"
+      [class.fa-circle-check]="toast.type === 'success'"
+      [class.fa-circle-exclamation]="toast.type === 'error'"
+      [class.fa-circle-info]="toast.type === 'info'"
+    >
+    </i>
+    <span class="toast-message">{{ toast.message }}</span>
+    <button class="toast-close" (click)="removeToast(toast.id)">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+</div>
 
 <router-outlet />
