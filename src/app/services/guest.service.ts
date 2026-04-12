@@ -16,7 +16,7 @@ export interface Guest {
 export class GuestService {
   
   constructor(private firestore: Firestore) {
-    console.log('🔥 Firebase Firestore initialisé');
+    // console.log('🔥 Firebase Firestore initialisé');
   }
 
   // Ajouter un invité
@@ -29,15 +29,15 @@ export class GuestService {
       timestamp: now
     };
     
-    console.log('📝 Ajout de l\'invité à Firestore:', guest);
+    // console.log('📝 Ajout de l\'invité à Firestore:', guest);
     const guestsCollection = collection(this.firestore, 'wedding-guests');
     const docRef = await addDoc(guestsCollection, guest);
-    console.log('✅ Document ajouté avec ID:', docRef.id);
+    // console.log('✅ Document ajouté avec ID:', docRef.id);
   }
 
   // Obtenir tous les invités
   getGuests(): Observable<Guest[]> {
-    console.log('🔍 Récupération des invités depuis Firestore...');
+    // console.log('🔍 Récupération des invités depuis Firestore...');
     
     return new Observable(observer => {
       const guestsCollection = collection(this.firestore, 'wedding-guests');
@@ -51,7 +51,7 @@ export class GuestService {
               ...doc.data() as Guest
             });
           });
-          console.log('✅ Invités récupérés:', guests.length);
+          // console.log('✅ Invités récupérés:', guests.length);
           observer.next(guests);
         },
         (error) => {
@@ -67,7 +67,7 @@ export class GuestService {
 
   // Supprimer tous les invités (pour l'admin)
   async clearAllGuests(): Promise<void> {
-    console.log('🗑️ Suppression de tous les invités...');
+    // console.log('🗑️ Suppression de tous les invités...');
     try {
       const guestsCollection = collection(this.firestore, 'wedding-guests');
       const snapshot = await getDocs(guestsCollection);
@@ -77,7 +77,7 @@ export class GuestService {
       );
       
       await Promise.all(deletePromises);
-      console.log(`✅ ${snapshot.docs.length} invité(s) supprimé(s)`);
+      // console.log(`✅ ${snapshot.docs.length} invité(s) supprimé(s)`);
     } catch (error) {
       console.error('❌ Erreur lors de la suppression:', error);
       throw error;

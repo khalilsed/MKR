@@ -236,10 +236,10 @@ export class AppComponent implements OnInit, OnDestroy, AfterViewInit {
   async submitRSVP() {
     if (this.guestName.trim()) {
       try {
-        console.log('💾 Sauvegarde de l\'invité:', this.guestName);
+        // console.log('💾 Sauvegarde de l\'invité:', this.guestName);
         // Sauvegarder l'invité dans Firebase
         await this.guestService.addGuest(this.guestName.trim());
-        console.log('✅ Invité sauvegardé avec succès !');
+        // console.log('✅ Invité sauvegardé avec succès !');
         this.showSuccessModal = true;
         document.body.style.overflow = 'hidden';
       } catch (error) {
@@ -255,11 +255,11 @@ export class AppComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   loadGuests() {
-    console.log('📋 Chargement des invités...');
+    // console.log('📋 Chargement des invités...');
     // S'abonner aux données Firebase en temps réel
     this.guestService.getGuests().subscribe({
       next: (guests) => {
-        console.log('✅ Invités reçus:', guests);
+        // console.log('✅ Invités reçus:', guests);
         // Trier par date/heure décroissante (plus récents en premier)
         this.guestsList = guests.sort((a, b) => {
           if (b.timestamp && a.timestamp) {
@@ -267,7 +267,7 @@ export class AppComponent implements OnInit, OnDestroy, AfterViewInit {
           }
           return 0;
         });
-        console.log(`📊 Total: ${this.guestsList.length} invité(s)`);
+        // console.log(`📊 Total: ${this.guestsList.length} invité(s)`);
       },
       error: (error) => {
         console.error('❌ Erreur lors du chargement des invités:', error);
