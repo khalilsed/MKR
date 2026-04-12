@@ -1462,6 +1462,9 @@
   -webkit-text-fill-color: transparent;
   background-clip: text;
   animation: goldShine 4s ease-in-out infinite;
+  display: inline-block;
+  padding: 8px 0;
+  line-height: 1.5;
 }
 
 .modal-details {
