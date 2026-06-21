@@ -106,7 +106,7 @@
 
     <div class="couple-block" *ngIf="showArabic">
       <p class="event-type">عقد قران</p>
-      <p class="couple-subtitle">المهندس و المهندسة</p>
+      <!-- <p class="couple-subtitle">المهندس و المهندسة</p> -->
       <div class="names-container">
         <h1 class="name groom-name">خليل الصدغياني</h1>
         <div class="ampersand">
@@ -138,7 +138,7 @@
 
     <div class="couple-block" *ngIf="!showArabic">
       <p class="event-type">Mariage</p>
-      <p class="couple-subtitle">L'Ing&#233;nieur &amp; L'Ing&#233;nieure</p>
+      <!-- <p class="couple-subtitle">L'Ing&#233;nieur &amp; L'Ing&#233;nieure</p> -->
       <div class="names-container">
         <h1 class="name groom-name">Khalil Sedghiani</h1>
         <div class="ampersand">
@@ -174,12 +174,17 @@
         <i class="fa-regular fa-calendar-days"></i><span>28 جوان 2026</span>
       </div>
       <div class="pill">
-        <i class="fa-regular fa-clock"></i><span>10 صباحا</span>
+        <i class="fa-regular fa-clock"></i><span>سهرية</span>
       </div>
-      <div class="pill">
+      <a
+        class="pill pill-link"
+        href="https://www.google.com/maps/search/?api=1&query=Dar+el+7aj+faouzi+VR2R%2BPG+Hachene"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         <i class="fa-solid fa-location-dot"></i
-        ><span>جامع الشيخ - حومة السوق - جربة</span>
-      </div>
+        ><span>دار الحاج فوزي - حشان</span>
+      </a>
     </div>
 
     <div class="info-pills" *ngIf="!showArabic">
@@ -187,12 +192,17 @@
         <i class="fa-regular fa-calendar-days"></i><span>28 Juin 2026</span>
       </div>
       <div class="pill">
-        <i class="fa-regular fa-clock"></i><span>10h00</span>
+        <i class="fa-regular fa-clock"></i><span>Soir&#233;e</span>
       </div>
-      <div class="pill">
+      <a
+        class="pill pill-link"
+        href="https://www.google.com/maps/search/?api=1&query=Dar+el+7aj+faouzi+VR2R%2BPG+Hachene"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         <i class="fa-solid fa-location-dot"></i
-        ><span>Mosqu&#233;e Chikh - Houmet Souk - Djerba</span>
-      </div>
+        ><span>Dar el 7aj faouzi - Hachene</span>
+      </a>
     </div>
 
     <!-- Hero bottom ornament -->
@@ -527,8 +537,8 @@
         </div>
         <div class="detail-item">
           <i class="fa-regular fa-clock"></i>
-          <span *ngIf="showArabic">10 صباحا</span>
-          <span *ngIf="!showArabic">10h00</span>
+          <span *ngIf="showArabic">سهرية</span>
+          <span *ngIf="!showArabic">Soir&#233;e</span>
         </div>
       </div>
 
